@@ -1,8 +1,8 @@
-# 🏷️ Price Tracker API
+#  Price Tracker API
 
 A high-performance REST API for tracking product prices over time, built with **FastAPI**, **PostgreSQL**, and **Redis**.
 
-## ⚡ Tech Stack
+##  Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
@@ -13,7 +13,7 @@ A high-performance REST API for tracking product prices over time, built with **
 | Containerization | Docker + Docker Compose |
 | Testing | pytest-asyncio + httpx |
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
 price-tracker/
@@ -39,12 +39,12 @@ price-tracker/
 └── requirements.txt
 ```
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### 1. Clone and configure
 
 ```bash
-git clone <your-repo>
+git clone https://github.com/Shweps-dev/marketplace-backend.git
 cd price-tracker
 cp .env.example .env
 # Edit .env — change SECRET_KEY in production!
@@ -66,7 +66,7 @@ Swagger UI: **http://localhost:8000/docs**
 docker-compose exec api pytest tests/ -v
 ```
 
-## 📡 API Endpoints
+##  API Endpoints
 
 ### Authentication
 ```
@@ -90,19 +90,14 @@ GET  /api/v1/products/{id}/prices    # Full price history
 GET  /api/v1/products/{id}/stats     # ⚡ Cached stats (min/max/avg/drop%)
 ```
 
-## ⚡ Caching Strategy
+##  Caching Strategy
 
 Redis is used in two places:
 
 1. **Latest price per product** — cached on every `POST /prices`, used to enrich product list without extra DB queries.
 2. **Aggregated stats** (min/max/avg/drop%) — expensive `GROUP BY` query cached for **5 minutes**. Cache is invalidated automatically when a new price is recorded.
 
-```
-Cache hit  → ~2-5ms response
-Cache miss → DB query + cache store → ~20-50ms
-```
-
-## 🔐 Auth Flow
+##  Auth Flow
 
 ```
 POST /auth/register → 201 { user }
@@ -112,7 +107,7 @@ All /products/* endpoints:
   Header: Authorization: Bearer <token>
 ```
 
-## 📊 Example: Price Stats Response
+##  Example: Price Stats Response
 
 ```json
 {
@@ -127,7 +122,7 @@ All /products/* endpoints:
 }
 ```
 
-## 🌍 Environment Variables
+##  Environment Variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -136,7 +131,3 @@ All /products/* endpoints:
 | `SECRET_KEY` | — | JWT signing secret (**change this!**) |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | 30 | JWT lifetime |
 | `CACHE_TTL_SECONDS` | 300 | Redis cache TTL |
-
-## 📝 LinkedIn Resume Bullet
-
-> Developed a high-performance Price Tracker REST API using **FastAPI** and **PostgreSQL** with async SQLAlchemy, implementing a **two-tier Redis caching strategy** (latest prices + aggregated stats) that reduced average response time by ~40% on read-heavy endpoints; containerized with **Docker Compose** and secured with **JWT authentication**.
